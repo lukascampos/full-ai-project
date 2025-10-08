@@ -1,12 +1,7 @@
 import React from 'react';
-import { User } from '../types';
 
-interface UserCardProps {
-  user: User;
-}
-
-const UserCard: React.FC<UserCardProps> = ({ user }) => {
-  const formatDate = (dateString: string) => {
+const UserCard = ({ user }) => {
+  const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString('pt-BR', {
       day: '2-digit',
       month: '2-digit',

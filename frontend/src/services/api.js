@@ -29,26 +29,21 @@ api.interceptors.response.use(
 );
 
 export const authService = {
-  register: (userData: { name: string; email: string; password: string; cpf?: string; endereco?: string }) =>
-    api.post('/auth/register', userData),
-  
-  login: (credentials: { email: string; password: string }) =>
-    api.post('/auth/login', credentials),
+  register: (userData) => api.post('/auth/register', userData),
+  login: (credentials) => api.post('/auth/login', credentials),
 };
 
 export const userService = {
   getAllUsers: () => api.get('/users'),
-  getUserById: (id: string) => api.get(`/users/${id}`),
+  getUserById: (id) => api.get(`/users/${id}`),
 };
 
 export const productService = {
   getAllProducts: () => api.get('/products'),
-  getProductById: (id: string) => api.get(`/products/${id}`),
-  createProduct: (productData: { name: string; description?: string; price: number; stock?: number; category?: string }) =>
-    api.post('/products', productData),
-  updateProduct: (id: string, productData: { name?: string; description?: string; price?: number; stock?: number; category?: string }) =>
-    api.put(`/products/${id}`, productData),
-  deleteProduct: (id: string) => api.delete(`/products/${id}`),
+  getProductById: (id) => api.get(`/products/${id}`),
+  createProduct: (productData) => api.post('/products', productData),
+  updateProduct: (id, productData) => api.put(`/products/${id}`, productData),
+  deleteProduct: (id) => api.delete(`/products/${id}`),
 };
 
 export default api;

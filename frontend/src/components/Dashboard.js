@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { userService } from '../services/api';
-import { User } from '../types';
 import UserCard from './UserCard';
 import Products from './Products';
 
-interface DashboardProps {
-  user: User;
-  onLogout: () => void;
-}
-
-const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
-  const [users, setUsers] = useState<User[]>([]);
+const Dashboard = ({ user, onLogout }) => {
+  const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [activeTab, setActiveTab] = useState<'users' | 'products'>('users');
+  const [activeTab, setActiveTab] = useState('users');
 
   useEffect(() => {
     fetchUsers();
@@ -24,7 +18,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
       setLoading(true);
       const response = await userService.getAllUsers();
       setUsers(response.data.users);
-    } catch (err: any) {
+    } catch (err) {
       setError('Erro ao carregar usuários');
       console.error(err);
     } finally {
@@ -42,7 +36,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
     <div style={styles.container}>
       <header style={styles.header}>
         <div style={styles.headerContent}>
-          <h1 style={styles.title}>� Sistema CRUD</h1>
+          <h1 style={styles.title}>🏢 Sistema CRUD</h1>
           <div style={styles.userMenu}>
             <span style={styles.welcomeText}>
               Olá, <strong>{user.name}</strong>!
@@ -216,12 +210,12 @@ const styles = {
     cursor: 'pointer',
   },
   loading: {
-    textAlign: 'center' as const,
+    textAlign: 'center',
     padding: '2rem',
     color: '#666',
   },
   error: {
-    textAlign: 'center' as const,
+    textAlign: 'center',
     padding: '2rem',
     color: '#dc3545',
   },
@@ -235,7 +229,7 @@ const styles = {
     cursor: 'pointer',
   },
   empty: {
-    textAlign: 'center' as const,
+    textAlign: 'center',
     padding: '2rem',
     color: '#666',
   },

@@ -1,12 +1,7 @@
 import React, { useState } from 'react';
 import { authService } from '../services/api';
 
-interface RegisterProps {
-  onRegister: (token: string, user: any) => void;
-  onToggleMode: () => void;
-}
-
-const Register: React.FC<RegisterProps> = ({ onRegister, onToggleMode }) => {
+const Register = ({ onRegister, onToggleMode }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [cpf, setCpf] = useState('');
@@ -16,7 +11,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onToggleMode }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -41,7 +36,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onToggleMode }) => {
       localStorage.setItem('user', JSON.stringify(user));
       
       onRegister(token, user);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.error || 'Erro no cadastro');
     } finally {
       setLoading(false);
@@ -94,7 +89,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onToggleMode }) => {
             <textarea
               value={endereco}
               onChange={(e) => setEndereco(e.target.value)}
-              style={{...styles.input, minHeight: '60px', resize: 'vertical' as const}}
+              style={{...styles.input, minHeight: '60px', resize: 'vertical'}}
               placeholder="Rua, número, bairro, cidade"
             />
           </div>
@@ -162,7 +157,7 @@ const styles = {
     maxWidth: '400px',
   },
   title: {
-    textAlign: 'center' as const,
+    textAlign: 'center',
     marginBottom: '1.5rem',
     color: '#333',
   },
@@ -181,7 +176,7 @@ const styles = {
     border: '1px solid #ddd',
     borderRadius: '4px',
     fontSize: '1rem',
-    boxSizing: 'border-box' as const,
+    boxSizing: 'border-box',
   },
   button: {
     width: '100%',
@@ -200,20 +195,21 @@ const styles = {
   },
   error: {
     color: '#dc3545',
-    textAlign: 'center' as const,
-    margin: '0.5rem 0',
+    textAlign: 'center',
+    marginTop: '1rem',
   },
   toggleText: {
-    textAlign: 'center' as const,
-    marginTop: '1rem',
+    textAlign: 'center',
+    marginTop: '1.5rem',
     color: '#666',
   },
   toggleButton: {
     background: 'none',
     border: 'none',
-    color: '#007bff',
+    color: '#28a745',
     cursor: 'pointer',
     textDecoration: 'underline',
+    fontSize: '1rem',
   },
 };
 

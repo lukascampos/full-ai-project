@@ -2,11 +2,10 @@ import React, { useState, useEffect } from 'react';
 import Login from './components/Login';
 import Register from './components/Register';
 import Dashboard from './components/Dashboard';
-import { User } from './types';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState(null);
   const [isLoginMode, setIsLoginMode] = useState(true);
   const [loading, setLoading] = useState(true);
 
@@ -28,7 +27,7 @@ function App() {
     setLoading(false);
   }, []);
 
-  const handleAuth = (token: string, userData: User) => {
+  const handleAuth = (token, userData) => {
     setUser(userData);
     setIsAuthenticated(true);
   };

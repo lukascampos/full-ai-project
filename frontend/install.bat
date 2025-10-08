@@ -1,46 +1,34 @@
 @echo off
 echo ========================================
-echo   INSTALACAO DO FRONTEND - CRUD APP
+echo Instalando Frontend - Projeto CRUD
 echo ========================================
 echo.
 
-cd /d "%~dp0"
+echo Limpando instalacoes anteriores...
+if exist node_modules rmdir /s /q node_modules
+if exist package-lock.json del package-lock.json
 
-echo [1/3] Verificando Node.js...
-node --version >nul 2>&1
-if %errorlevel% neq 0 (
-    echo [ERRO] Node.js nao encontrado!
-    echo Por favor, instale o Node.js antes de continuar.
-    echo Download: https://nodejs.org/
-    pause
-    exit /b 1
-)
-echo [OK] Node.js encontrado!
 echo.
-
-echo [2/3] Instalando dependencias do frontend...
-echo Isso pode demorar varios minutos...
-echo Aguarde...
+echo Instalando dependencias do NPM...
 call npm install
-if %errorlevel% neq 0 (
-    echo [ERRO] Falha ao instalar dependencias!
+
+if %ERRORLEVEL% EQU 0 (
+    echo.
+    echo ========================================
+    echo Instalacao concluida com sucesso!
+    echo ========================================
+    echo.
+    echo Para iniciar o frontend, execute:
+    echo   npm start
+    echo.
+) else (
+    echo.
+    echo ========================================
+    echo ERRO na instalacao!
+    echo ========================================
+    echo.
     pause
     exit /b 1
 )
-echo [OK] Dependencias instaladas!
-echo.
 
-echo [3/3] Testando configuracao...
-echo.
-echo ========================================
-echo   INSTALACAO CONCLUIDA!
-echo ========================================
-echo.
-echo Para iniciar o frontend, execute:
-echo   npm start
-echo.
-echo O frontend vai abrir em: http://localhost:3000
-echo.
-echo IMPORTANTE: Certifique-se de que o backend esta rodando!
-echo.
 pause

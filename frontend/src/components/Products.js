@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { productService } from '../services/api';
-import { Product } from '../types';
 
-const Products: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>([]);
+const Products = () => {
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editingProduct, setEditingProduct] = useState(null);
 
   // Form fields
   const [name, setName] = useState('');
@@ -26,7 +25,7 @@ const Products: React.FC = () => {
       const response = await productService.getAllProducts();
       setProducts(response.data.products);
       setError('');
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.error || 'Erro ao carregar produtos');
     } finally {
       setLoading(false);
@@ -43,7 +42,7 @@ const Products: React.FC = () => {
     setShowForm(false);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -64,12 +63,12 @@ const Products: React.FC = () => {
 
       resetForm();
       loadProducts();
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.error || 'Erro ao salvar produto');
     }
   };
 
-  const handleEdit = (product: Product) => {
+  const handleEdit = (product) => {
     setEditingProduct(product);
     setName(product.name);
     setDescription(product.description || '');
@@ -79,13 +78,13 @@ const Products: React.FC = () => {
     setShowForm(true);
   };
 
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id) => {
     if (!window.confirm('Deseja realmente excluir este produto?')) return;
 
     try {
       await productService.deleteProduct(id.toString());
       loadProducts();
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.error || 'Erro ao excluir produto');
     }
   };
@@ -129,7 +128,7 @@ const Products: React.FC = () => {
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                style={{...styles.input, minHeight: '80px', resize: 'vertical' as const}}
+                style={{...styles.input, minHeight: '80px', resize: 'vertical'}}
                 placeholder="Descrição do produto"
               />
             </div>
@@ -292,7 +291,7 @@ const styles = {
     border: '1px solid #ddd',
     borderRadius: '4px',
     fontSize: '1rem',
-    boxSizing: 'border-box' as const,
+    boxSizing: 'border-box',
   },
   buttonGroup: {
     display: 'flex',
@@ -333,7 +332,7 @@ const styles = {
     gap: '1.5rem',
   },
   emptyMessage: {
-    textAlign: 'center' as const,
+    textAlign: 'center',
     color: '#666',
     fontSize: '1.1rem',
     padding: '3rem',

@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { authService } from '../services/api';
 
-interface LoginProps {
-  onLogin: (token: string, user: any) => void;
-  onToggleMode: () => void;
-}
-
-const Login: React.FC<LoginProps> = ({ onLogin, onToggleMode }) => {
+const Login = ({ onLogin, onToggleMode }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -25,7 +20,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, onToggleMode }) => {
       localStorage.setItem('user', JSON.stringify(user));
       
       onLogin(token, user);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.error || 'Erro no login');
     } finally {
       setLoading(false);
@@ -100,7 +95,7 @@ const styles = {
     maxWidth: '400px',
   },
   title: {
-    textAlign: 'center' as const,
+    textAlign: 'center',
     marginBottom: '1.5rem',
     color: '#333',
   },
@@ -119,7 +114,7 @@ const styles = {
     border: '1px solid #ddd',
     borderRadius: '4px',
     fontSize: '1rem',
-    boxSizing: 'border-box' as const,
+    boxSizing: 'border-box',
   },
   button: {
     width: '100%',
@@ -138,12 +133,12 @@ const styles = {
   },
   error: {
     color: '#dc3545',
-    textAlign: 'center' as const,
-    margin: '0.5rem 0',
+    textAlign: 'center',
+    marginTop: '1rem',
   },
   toggleText: {
-    textAlign: 'center' as const,
-    marginTop: '1rem',
+    textAlign: 'center',
+    marginTop: '1.5rem',
     color: '#666',
   },
   toggleButton: {
@@ -152,6 +147,7 @@ const styles = {
     color: '#007bff',
     cursor: 'pointer',
     textDecoration: 'underline',
+    fontSize: '1rem',
   },
 };
 
